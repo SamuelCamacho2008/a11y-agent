@@ -116,3 +116,38 @@ def test_deploy_workflow_configuration():
     assert "upload-pages-artifact" in content
     assert "deploy-pages" in content
     assert "branches:\n      - main" in content or "branches: [ main ]" in content or "branches:\n      - 'main'" in content
+
+def test_pwa_manifest_icons_sw_and_ios_meta():
+    """Verify PWA manifest.json, sw.js, PNG icons, iOS meta tags, and safe-area CSS exist and stay synced."""
+    for folder in [PROJECT_ROOT, DOCS_DIR, REPO_ROOT, REPO_ROOT / "docs", REPO_ROOT / "docs" / "agente-a11y"]:
+        manifest_path = folder / "manifest.json"
+        sw_path = folder / "sw.js"
+        html_path = folder / "index.html"
+        assert manifest_path.exists(), f"manifest.json missing in {folder}"
+        assert sw_path.exists(), f"sw.js missing in {folder}"
+        assert (folder / "icon-192.png").exists(), f"icon-192.png missing in {folder}"
+        assert (folder / "icon-512.png").exists(), f"icon-512.png missing in {folder}"
+        assert (folder / "apple-touch-icon.png").exists(), f"apple-touch-icon.png missing in {folder}"
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        assert manifest["name"] == "A11y Agent"
+        assert manifest["short_name"] == "A11y Agent"
+        assert manifest["start_url"] == "./index.html"
+        assert manifest["display"] == "standalone"
+        sizes = {icon["sizes"] for icon in manifest["icons"]}
+        assert "192x192" in sizes and "512x512" in sizes
+
+        sw_content = sw_path.read_text(encoding="utf-8")
+        assert "./index.html" in sw_content
+        assert "./manifest.json" in sw_content
+
+        html_content = html_path.read_text(encoding="utf-8")
+        assert 'rel="manifest" href="./manifest.json"' in html_content
+        assert 'name="apple-mobile-web-app-capable" content="yes"' in html_content
+        assert 'name="apple-mobile-web-app-status-bar-style"' in html_content
+        assert 'name="apple-mobile-web-app-title" content="A11y Agent"' in html_content
+        assert 'rel="apple-touch-icon"' in html_content and './apple-touch-icon.png"' in html_content
+        assert "viewport-fit=cover" in html_content
+        assert "env(safe-area-inset-top)" in html_content
+        assert "navigator.serviceWorker.register('./sw.js'" in html_content
+
