@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERS — Especificación de Requisitos de Software (IEEE 830) — A11y Agent</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <style>
+    :root {
+      --bg: #090e17;
+      --card: #131c2e;
+      --border: #233554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #a855f7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .doc-header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+    }
+    .doc-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; color: var(--primary); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; color: #e2e8f0; margin: 1.5rem 0 0.75rem; }
+    p, li { color: #cbd5e1; font-size: 0.98rem; margin-bottom: 0.75rem; }
+    ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: #1e293b;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-critica { background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-alta { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-media { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-aprobado { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #070d19; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-secondary { background: var(--card); border: 1px solid var(--border); color: #fff; }
+    .btn-secondary:hover { background: var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="doc-header">
+      <span class="doc-tag">NORMA IEEE Std 830-1998</span>
+      <h1>Especificación de Requisitos de Software (ERS)</h1>
+      <p style="color: #cbd5e1; font-size: 1.1rem; margin-top: 0.5rem;">
+        <strong>Proyecto:</strong> A11y Agent — Plataforma Integral de Auditoría de Accesibilidad Digital (WCAG 2.2 & EN 301 549)
+      </p>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        <strong>Versión:</strong> 1.2.5 | <strong>Fecha:</strong> 27 de Noviembre de 2026 | <strong>Líder de Proyecto:</strong> Samuel Camacho Aguirre
+      </p>
+      <div class="nav-buttons">
+        <a href="../index.html" class="btn btn-primary">← Volver a la Aplicación A11y Agent</a>
+        <a href="./DIAGRAMAS_ARQUITECTURA_UML.html" class="btn btn-secondary">Ver Diagramas de Flujo y UML →</a>
+        <a href="../portal.html" class="btn btn-secondary">Portal de Reportes Públicos</a>
+      </div>
+    </div>
+
+    <h2>1. Introducción y Alcance</h2>
+    <p>
+      El sistema <strong>A11y Agent</strong> es un motor automatizado y autónomo para la inspección y verificación de accesibilidad web y aplicaciones móviles nativas Android. Su objetivo primordial es brindar un diagnóstico determinista sustentado en el motor oficial W3C <code>axe-core</code> y el estándar europeo <code>EN 301 549</code>, con tolerancia completa a fallos CORS y remediación de código interactiva para desarrolladores.
+    </p>
+
+    <h2>2. Requisitos Funcionales Específicos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Módulo</th>
+          <th>Nombre del Requisito</th>
+          <th>Prioridad</th>
+          <th>Descripción y Criterios de Aceptación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>RF-WEB-01</strong></td>
+          <td>Auditoría Web</td>
+          <td>Normalización y Validación de URLs</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Acepta URLs sin protocolo, convierte dominios con tildes a Punycode y detecta PDFs sugiriendo la norma PDF/UA.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-WEB-02</strong></td>
+          <td>Auditoría Web</td>
+          <td>Cascada Multi-Nivel Anti-Bloqueos (CORS)</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Conmutación automática de 4 niveles: Nivel 1 (Headless Cloud), Nivel 2 (Multi-Proxy Jina/AllOrigins), Nivel 3 (HTML) y Nivel 4 (Bookmarklet).</td>
+        </tr>
+        <tr>
+          <td><strong>RF-WEB-03</strong></td>
+          <td>Seguridad Web</td>
+          <td>Aislamiento de Análisis en Sandbox de Iframe</td>
+          <td><span class="badge badge-critica">Crítica</span></td>
+          <td>Ejecución obligatoria del DOM en iframe con <code>sandbox="allow-scripts allow-same-origin allow-forms"</code> sin permitir <code>allow-top-navigation</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-COD-01</strong></td>
+          <td>Código Local</td>
+          <td>Auditoría de Fragmentos HTML Directos</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Evaluación instantánea local de fragmentos o archivos subidos sin transferir código fuera del navegador.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-APK-01</strong></td>
+          <td>Auditoría Móvil</td>
+          <td>Descompilación e Inspección de APK Android</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Extracción de manifests y layouts XML en memoria con JSZip; validación de áreas táctiles (48x48dp) y contentDescription según EN 301 549.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-REP-01</strong></td>
+          <td>Métricas & TAW</td>
+          <td>Deduplicación y Modelo de Puntuación TAW</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Clasificación en Problemas, Advertencias y No Verificados; cálculo de puntaje heurístico de 0 a 100 sin suplantar marcas comerciales.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-REP-02</strong></td>
+          <td>Remediación</td>
+          <td>Generación de Solución Código Antes / Después</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Visualización de diffs interactivos con botón de un clic para copiar la corrección accesible sugerida.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-EXP-01</strong></td>
+          <td>Exportación</td>
+          <td>Generación de Informes Inmutables</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Exportación a formatos estructurados JSON, HTML autónomo y PDF de alta fidelidad.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-A11Y-01</strong></td>
+          <td>Accesibilidad</td>
+          <td>Barra Rápida de Ajustes A11y</td>
+          <td><span class="badge badge-critica">Crítica</span></td>
+          <td>Modo Alto Contraste (negro puro y amarillo), A+/A-, lectura amplia para dislexia y modo sin movimiento persistente.</td>
+        </tr>
+        <tr>
+          <td><strong>RF-A11Y-02</strong></td>
+          <td>Accesibilidad</td>
+          <td>Anunciador Dinámico ARIA</td>
+          <td><span class="badge badge-alta">Alta</span></td>
+          <td>Región viva <code>aria-live="polite"</code> que anuncia en voz alta a lectores de pantalla cada cambio de estado y resultado.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Requisitos de Seguridad (Segmento No Funcional & Protección Perimetral)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Dominio</th>
+          <th>Requisito de Seguridad</th>
+          <th>Mecanismo de Verificación y Mitigación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>RS-SEC-01</strong></td>
+          <td>Red / SSRF</td>
+          <td>Prevención de Falsificación de Peticiones del Servidor</td>
+          <td>Bloqueo automático de rangos privados (RFC 1918), localhost (127.0.0.1) y metadatos cloud (169.254.169.254).</td>
+        </tr>
+        <tr>
+          <td><strong>RS-SEC-02</strong></td>
+          <td>XSS / Inyección</td>
+          <td>Aislamiento de Ejecución de Terceros en Iframe</td>
+          <td>Prohibición de <code>allow-top-navigation</code> y desinfección de atributos de eventos en scripts externos.</td>
+        </tr>
+        <tr>
+          <td><strong>RS-SEC-03</strong></td>
+          <td>Integridad</td>
+          <td>Validación Subresource Integrity (SRI)</td>
+          <td>Verificación sha384 estricta en las cargas CDN de <code>axe-core</code> y <code>jszip</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>RS-SEC-04</strong></td>
+          <td>Transporte</td>
+          <td>Canal Cifrado Exclusivo TLS 1.3 / HSTS</td>
+          <td>Forzado de HTTPS en todos los endpoints de GitHub Pages y Render con cabecera HSTS.</td>
+        </tr>
+        <tr>
+          <td><strong>RS-SEC-05</strong></td>
+          <td>Privacidad</td>
+          <td>Privacidad por Diseño (Zero Retention de Credenciales)</td>
+          <td>Ejecución in situ de análisis en páginas privadas vía bookmarklet sin almacenar cookies ni passwords.</td>
+        </tr>
+        <tr>
+          <td><strong>RS-SEC-06</strong></td>
+          <td>Enlaces</td>
+          <td>Protección Anti-Reverse Tabnabbing</td>
+          <td>Todos los hipervínculos externos incluyen obligatoriamente <code>rel="noopener noreferrer"</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Matriz de Trazabilidad y Cobertura de Pruebas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Requisito</th>
+          <th>Tipo</th>
+          <th>Archivo de Prueba Asociado</th>
+          <th>Resultado de QA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>RF-WEB-01 / RS-SEC-01</td>
+          <td>Funcional / Seguridad</td>
+          <td><code>test_phase1_security_and_crawler.py</code></td>
+          <td><span class="badge badge-aprobado">100% Aprobado</span></td>
+        </tr>
+        <tr>
+          <td>RF-WEB-02 / RS-SEC-02</td>
+          <td>Funcional / Seguridad</td>
+          <td><code>test_sandbox_and_favicon.py</code></td>
+          <td><span class="badge badge-aprobado">100% Aprobado</span></td>
+        </tr>
+        <tr>
+          <td>RF-COD-01 / RS-SEC-03</td>
+          <td>Funcional / Integridad</td>
+          <td><code>test_phase9_production_parity.py</code></td>
+          <td><span class="badge badge-aprobado">100% Aprobado</span></td>
+        </tr>
+        <tr>
+          <td>RF-APK-01</td>
+          <td>Funcional Móvil</td>
+          <td><code>test_phase7_public_reports_and_apk.py</code></td>
+          <td><span class="badge badge-aprobado">100% Aprobado</span></td>
+        </tr>
+        <tr>
+          <td>RF-A11Y-01 / RF-A11Y-02</td>
+          <td>Accesibilidad Nativa</td>
+          <td><code>test_tabs_wai_aria_accessibility_pattern</code></td>
+          <td><span class="badge badge-aprobado">100% Aprobado</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="nav-buttons" style="margin-top: 3rem;">
+      <a href="../index.html" class="btn btn-primary">← Regresar a A11y Agent Principal</a>
+      <a href="./DIAGRAMAS_ARQUITECTURA_UML.html" class="btn btn-secondary">Consultar Diagramas de Flujo y UML →</a>
+    </div>
+  </div>
+</body>
+</html>
