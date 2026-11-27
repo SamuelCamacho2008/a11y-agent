@@ -6,7 +6,7 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>A11y Agent — Test de Accesibilidad Web & Móvil (Modelo TAW / WCAG 2.2 / EN 301 549)</title>
 
@@ -15,6 +15,15 @@
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+
+    <!-- PWA Manifest & iOS Safari Web App Support -->
+    <meta name="theme-color" content="#070d19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="A11y Agent">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 
 
 
@@ -320,7 +329,9 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-
+        html {
+            overflow-x: clip;
+        }
 
         body {
 
@@ -332,7 +343,19 @@
 
             line-height: 1.6;
 
-            padding: 1.5rem 1rem;
+            min-height: 100vh;
+
+            min-height: 100dvh;
+
+            padding-top: calc(1.5rem + env(safe-area-inset-top));
+
+            padding-right: calc(1rem + env(safe-area-inset-right));
+
+            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+
+            padding-left: calc(1rem + env(safe-area-inset-left));
+
+            -webkit-tap-highlight-color: rgba(56, 189, 248, 0.2);
 
         }
 
@@ -354,7 +377,7 @@
 
             position: absolute;
 
-            top: -40px;
+            top: -60px;
 
             left: 0;
 
@@ -374,7 +397,10 @@
 
         }
 
-        .skip-link:focus { top: 0; }
+        .skip-link:focus {
+            top: env(safe-area-inset-top, 0px);
+            left: env(safe-area-inset-left, 0px);
+        }
 
 
 
@@ -1478,6 +1504,8 @@
 
             padding-top: 2rem;
 
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+
         }
 
 
@@ -2151,9 +2179,9 @@
 
 
 
-                    <form id="chat-form" style="display: flex; gap: 0.5rem;" onsubmit="handleChatSubmit(event)">
+                    <form id="chat-form" style="display: flex; gap: 0.5rem; flex-wrap: wrap;" onsubmit="handleChatSubmit(event)">
 
-                        <input type="text" id="chat-input" placeholder="Escribe tu consulta sobre accesibilidad..." required style="flex: 1;">
+                        <input type="text" id="chat-input" placeholder="Escribe tu consulta sobre accesibilidad..." required style="flex: 1 1 220px; min-width: 0;">
 
                         <button type="submit" class="btn-primary">Preguntar</button>
 
@@ -4898,6 +4926,19 @@
 
                 .replace(/'/g, '&#039;');
 
+        }
+
+        // PWA Service Worker registration (relative path for GitHub Pages & standalone install)
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then((registration) => {
+                        console.info('[PWA] Service Worker registrado:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.warn('[PWA] Error registrando Service Worker:', error);
+                    });
+            });
         }
 
     </script>
